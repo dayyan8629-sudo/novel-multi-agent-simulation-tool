@@ -5,7 +5,9 @@ local rbx = require("@lune/roblox")
 local serde = require("@lune/serde")
 local luau = require("@lune/luau")
 
-local KEEP = { Folder = true, Configuration = true, IntValue = true, NumberValue = true, StringValue = true, BoolValue = true, ObjectValue = true, RemoteEvent = true, UnreliableRemoteEvent = true, RemoteFunction = true, BindableEvent = true, BindableFunction = true, Script = true, ModuleScript = true, LocalScript = true }
+local KEEP = { Folder = true, Configuration = true, IntValue = true, NumberValue = true, StringValue = true, BoolValue = true, ObjectValue = true, RemoteEvent = true, UnreliableRemoteEvent = true, RemoteFunction = true, BindableEvent = true, BindableFunction = true, Script = true, ModuleScript = true, LocalScript = true, Tool = true, Accessory = true, Model = true }
+local PARTS = { Part = true, MeshPart = true, UnionOperation = true, WedgePart = true }
+local keepParts = true
 local SERVICES = { "ServerScriptService", "ServerStorage", "ReplicatedStorage", "ReplicatedFirst", "StarterGui", "StarterPlayer", "StarterPack", "Workspace" }
 local HAS_VALUE = { IntValue = true, NumberValue = true, StringValue = true, BoolValue = true }
 
@@ -16,8 +18,16 @@ local function fromInstance(inst)
 		if k then table.insert(kids, k) end
 	end
 	local class = inst.ClassName
-	if not KEEP[class] and #kids == 0 then return nil end
+	local part = keepParts and PARTS[class]
+	if not KEEP[class] and not part and #kids == 0 then return nil end
 	local spec = { name = inst.Name, class = class, children = kids, attrs = inst:GetAttributes(), tags = inst:GetTags() }
+	if part then
+		spec.props = {}
+		for _, p in { "CFrame", "Position", "Size", "Anchored", "CanCollide", "Transparency", "Color" } do
+			local ok, v = pcall(function() return (inst :: any)[p] end)
+			if ok then spec.props[p] = v end
+		end
+	end
 	if class:find("Script") then
 		spec.source = inst.Source
 		local ok, off = pcall(function() return inst.Disabled end)
@@ -90,6 +100,8 @@ function Source.load(path)
 		local tree, game = {}, rbx.deserializePlace(fs.readFile(path))
 		for _, s in game:GetChildren() do
 			if table.find(SERVICES, s.ClassName) then
+				-- parts of a big map only cost time
+				keepParts = s.ClassName ~= "Workspace" or #s:GetDescendants() < 5000
 				local spec = { name = s.ClassName, class = s.ClassName, children = {} }
 				for _, c in s:GetChildren() do local k = fromInstance(c) if k then table.insert(spec.children, k) end end
 				table.insert(tree, spec)

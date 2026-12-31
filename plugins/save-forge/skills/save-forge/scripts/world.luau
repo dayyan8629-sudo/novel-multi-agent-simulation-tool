@@ -115,16 +115,18 @@ local EVENTS = {}
 for name in ([[Changed ChildAdded ChildRemoved DescendantAdded DescendantRemoving AncestryChanged AttributeChanged Destroying
 PlayerAdded PlayerRemoving Heartbeat Stepped PreSimulation PostSimulation OnServerEvent Event CharacterAdded CharacterRemoving
 CharacterAppearanceLoaded Chatted Idled Touched TouchEnded Triggered MouseClick Died PromptGamePassPurchaseFinished
-PromptProductPurchaseFinished PromptPurchaseFinished MessageOut Close]]):gmatch("%S+") do EVENTS[name] = true end
+PromptProductPurchaseFinished PromptPurchaseFinished MessageOut Close Activated Deactivated Equipped Unequipped]]):gmatch("%S+") do EVENTS[name] = true end
 
 local VALUES = { IntValue = 0, NumberValue = 0, StringValue = "", BoolValue = false }
 local META = setmetatable({}, { __mode = "k" })
 local Methods, ClassMethods = {}, {}
 
-local function isA(class, want)
+local function isA(class: string, want: string): boolean
 	if class == want or want == "Instance" then return true end
 	if want == "LuaSourceContainer" then return class:find("Script") ~= nil end
 	if want == "BaseScript" then return class == "Script" or class == "LocalScript" end
+	if want == "BasePart" then return class == "Part" or class == "MeshPart" or class == "UnionOperation" or class == "WedgePart" end
+	if want == "PVInstance" then return class == "Model" or isA(class, "BasePart") end
 	if want == "ValueBase" then return class:sub(-5) == "Value" end
 	return false
 end
@@ -143,6 +145,11 @@ local function newInstance(server, class, name)
 	local self = setmetatable({}, instMeta)
 	META[self] = { server = server, class = class, children = {}, attrs = {}, signals = {}, parent = nil,
 		props = { Name = name or class, ClassName = class, Archivable = true, Value = VALUES[class], Enabled = if class:find("Script") then true else nil } }
+	if isA(class, "BasePart") then
+		local p = META[self].props
+		p.Size, p.Position, p.CFrame, p.Anchored, p.CanCollide, p.Transparency = rbx.Vector3.new(4, 1.2, 2), rbx.Vector3.zero, rbx.CFrame.new(), false, true, 0
+		p.AssemblyLinearVelocity = rbx.Vector3.zero
+	end
 	return self
 end
 local function signalOf(inst, key)
@@ -209,6 +216,8 @@ instMeta.__newindex = function(self, key, value)
 	if m.props[key] == nil and STRICT[m.class] and not STRICT[m.class][key] then error(`{key} is not a valid member of {m.class} "{fullName(self)}"`, 2) end
 	if m.props[key] == value then return end
 	m.props[key] = value
+	if key == "CFrame" then m.props.Position = value.Position
+	elseif key == "Position" and m.props.CFrame then m.props.CFrame = m.props.CFrame - m.props.CFrame.Position + value end
 	if m.props.Value ~= nil and VALUES[m.class] ~= nil then
 		if key == "Value" then fire(self, "Changed", value) end
 	else
@@ -227,6 +236,7 @@ function Methods:GetDescendants()
 	return out
 end
 function Methods:FindFirstChild(name, deep)
+	if name == nil then error("Argument 1 missing or nil", 2) end
 	for _, c in if deep then self:GetDescendants() else META[self].children do
 		if META[c].props.Name == name then return c end
 	end
@@ -265,6 +275,8 @@ function Methods:WaitForChild(name, timeout)
 	end
 end
 function Methods:Destroy()
+	local server = META[self].server
+	if server.onDestroy then server.onDestroy(self) end
 	setParent(self, nil)
 	fire(self, "Destroying")
 	META[self].locked = true
@@ -284,6 +296,7 @@ function Methods:GetPropertyChangedSignal(name) return signalOf(self, "prop:" ..
 function Methods:GetAttribute(name) return META[self].attrs[name] end
 function Methods:GetAttributes() return table.clone(META[self].attrs) end
 function Methods:SetAttribute(name, value)
+	if type(value) == "table" then error(`{if META[value] then "Instance" else "table"} is not a supported attribute type`, 2) end
 	if META[self].attrs[name] == value then return end
 	META[self].attrs[name] = value
 	fire(self, "AttributeChanged", name)
@@ -322,6 +335,22 @@ function Methods:FindFirstAncestorWhichIsA(class)
 end
 
 local nop = function() end
+ClassMethods.Humanoid = {
+	TakeDamage = function(self, n) self.Health = math.max(0, self.Health - n) end, MoveTo = nop, EquipTool = function(self, tool) tool.Parent = self.Parent end, UnequipTools = nop,
+	GetState = function() return rbx.Enum.HumanoidStateType.Running end, ChangeState = nop, SetStateEnabled = nop,
+}
+local function track() return { Play = nop, Stop = nop, AdjustSpeed = nop, AdjustWeight = nop, Destroy = nop, Length = 1, IsPlaying = false } end
+ClassMethods.Humanoid.LoadAnimation = track
+ClassMethods.Animator = { LoadAnimation = track }
+ClassMethods.Sound = { Play = nop, Stop = nop, Pause = nop }
+for _, class in { "Part", "MeshPart", "UnionOperation", "WedgePart" } do
+	ClassMethods[class] = { GetPivot = function(self) return self.CFrame end, PivotTo = function(self, cf) self.CFrame = cf end }
+end
+ClassMethods.Model = {
+	GetPivot = function(self) local p = self.PrimaryPart or self:FindFirstChildWhichIsA("BasePart") return if p then p.CFrame else rbx.CFrame.new() end,
+	PivotTo = function(self, cf) local p = self.PrimaryPart or self:FindFirstChildWhichIsA("BasePart") if p then p.CFrame = cf p.Position = cf.Position end end,
+	SetPrimaryPartCFrame = function(self, cf) self:PivotTo(cf) end, MoveTo = function(self, v) self:PivotTo(rbx.CFrame.new(v)) end,
+}
 ClassMethods.RemoteEvent = { FireClient = nop, FireAllClients = nop }
 ClassMethods.UnreliableRemoteEvent = ClassMethods.RemoteEvent
 ClassMethods.RemoteFunction = { InvokeClient = nop }
@@ -352,6 +381,10 @@ local function storable(value, path, seen)
 end
 local function copy(value) return storable(value, "value", {}) end
 World.copy = copy
+World.EPOCH = EPOCH
+function World.point() return rbx.Vector3.new(0, 5, 0) end
+function World.frame() return rbx.CFrame.new(0, 5, 0) end
+function World.studs(n) return rbx.Vector3.new(n, 0, 0) end
 
 local KeyInfo = {}
 KeyInfo.__index = KeyInfo
@@ -522,6 +555,7 @@ local function build(server, spec, parent)
 	m.source, m.attrs = spec.source, table.clone(spec.attrs or {})
 	if spec.value ~= nil then m.props.Value = spec.value end
 	if spec.disabled then m.props.Enabled = false end
+	for k, v in spec.props or {} do m.props[k] = v end
 	setParent(inst, parent)
 	for _, tag in spec.tags or {} do inst:AddTag(tag) end
 	for _, c in spec.children do build(server, c, inst) end
@@ -557,14 +591,16 @@ function World:server(name, tree)
 	ClassMethods.DataModel = { GetService = function(g, class) return META[g].server.service(class) end, FindService = function(g, class) return META[g].server.service(class) end,
 		BindToClose = function(g, fn) table.insert(META[g].server.closing, fn) end, IsLoaded = function() return true end }
 	local gp = META[game].props
-	gp.PlaceId, gp.GameId, gp.JobId, gp.PlaceVersion, gp.CreatorId, gp.PrivateServerId, gp.PrivateServerOwnerId = 1, 1, "job-" .. name, 1, 1, "", 0
+	gp.PlaceId, gp.GameId, gp.JobId, gp.PlaceVersion, gp.CreatorId, gp.PrivateServerId, gp.PrivateServerOwnerId = 1, 1, "job-" .. name, 1, 999, "", 0
 
 	local function methods(class, list) local p = META[service(class)].props for k, v in list do p[k] = v end end
 	methods("Players", {
 		MaxPlayers = 20, CharacterAutoLoads = true, RespawnTime = 5,
 		GetPlayers = function() return table.clone(server.players) end,
 		GetPlayerByUserId = function(_, id) for _, p in server.players do if p.UserId == id then return p end end return nil end,
-		GetPlayerFromCharacter = nop, GetNameFromUserIdAsync = function(_, id) return "Player" .. id end, GetUserThumbnailAsync = function() return "", true end,
+		GetPlayerFromCharacter = function(_, char) for _, p in server.players do if char ~= nil and p.Character == char then return p end end return nil end,
+		BanAsync = function(_, config) for _, id in config.UserIds or {} do for _, p in table.clone(server.players) do if p.UserId == id then p:Kick(config.DisplayReason) end end end end,
+		 GetNameFromUserIdAsync = function(_, id) return "Player" .. id end, GetUserThumbnailAsync = function() return "", true end,
 	})
 	META[service("Players")].nilable = { LocalPlayer = true }
 	methods("RunService", { IsServer = function() return true end, IsClient = function() return false end, IsStudio = function() return false end, IsRunning = function() return true end, IsRunMode = function() return false end, IsEdit = function() return false end })
@@ -615,9 +651,15 @@ function World:server(name, tree)
 			world:at(world.now + (info.Time or 1), function() if not server.alive then return end pcall(function() for k, v in goal do i[k] = v end end) done:fire(rbx.Enum.PlaybackState.Completed) end)
 		end }
 	end })
+	methods("TextService", { FilterStringAsync = function(_, text)
+		server:sleep(world.latency)
+		return { GetNonChatStringForBroadcastAsync = function() return text end, GetNonChatStringForUserAsync = function() return text end, GetChatForUserAsync = function() return text end }
+	end })
 	methods("BadgeService", { AwardBadge = function() return true end, UserHasBadgeAsync = function() return false end })
 	methods("PhysicsService", { RegisterCollisionGroup = nop, CollisionGroupSetCollidable = nop })
-	methods("Workspace", { DistributedGameTime = 0, GetServerTimeNow = function() return EPOCH + world.now end })
+	methods("Workspace", { DistributedGameTime = 0, GetServerTimeNow = function() return EPOCH + world.now end,
+		-- nothing is solid here: rays and boxes meet nothing
+		Raycast = nop, GetPartBoundsInRadius = function() return {} end, GetPartBoundsInBox = function() return {} end, GetPartsInPart = function() return {} end })
 	service("Workspace").Name = "Workspace"
 	META[service("Workspace")].nilable = { CurrentCamera = true }
 	for _, class in { "ReplicatedStorage", "ServerStorage", "ServerScriptService", "StarterGui", "StarterPlayer", "StarterPack", "Lighting", "SoundService", "ReplicatedFirst", "Teams", "TeleportService" } do service(class) end
@@ -645,6 +687,9 @@ function World:server(name, tree)
 	end })
 	env.math, env.string, env.table, env.bit32, env.utf8, env.buffer, env.coroutine, env._VERSION = math, string, table, bit32, utf8, buffer, coroutine, _VERSION
 	for _, k in { "Vector3", "Vector2", "CFrame", "Color3", "BrickColor", "UDim", "UDim2", "NumberRange", "NumberSequence", "NumberSequenceKeypoint", "ColorSequence", "ColorSequenceKeypoint", "Enum", "Rect", "Ray", "Region3", "PhysicalProperties", "Font", "Vector3int16", "Vector2int16", "Region3int16", "Faces", "Axes" } do env[k] = (rbx :: any)[k] end
+	-- the world picks the luck, so that a test can be repeated
+	env.math = table.clone(math)
+	env.math.randomseed = nop
 	local realTypeof = typeof
 	env.typeof = function(v)
 		if type(v) == "table" then
@@ -719,6 +764,11 @@ function World:server(name, tree)
 		e.loadstring = nil
 		return luau.load(m.source or "", { debugName = fullName(inst), environment = e, injectGlobals = false })
 	end
+	function server:runScripts(root)
+		for _, s in root:GetDescendants() do
+			if META[s].class == "Script" and META[s].props.Enabled ~= false then self:spawn(function() load(s)() end) end
+		end
+	end
 	function server:require(inst)
 		if type(inst) == "number" then world.unsupported["require(asset id)"] = true error("require by asset id does not work offline", 2) end
 		if not META[inst] or META[inst].class ~= "ModuleScript" then error("Attempted to call require with invalid argument(s).", 2) end
@@ -770,11 +820,12 @@ function World:server(name, tree)
 end
 
 -- Returns the player. `player.gone` in the wrapper tells when they left.
-function Server:join(userId)
-	local p = newInstance(self, "Player", "Player" .. userId)
+function Server:join(userId, name)
+	name = name or "Player" .. userId
+	local p = newInstance(self, "Player", name)
 	local m = META[p]
 	local props = m.props
-	props.UserId, props.DisplayName, props.AccountAge, props.MembershipType, props.FollowUserId, props.LocaleId = userId, "Player" .. userId, 100, rbx.Enum.MembershipType.None, 0, "en-us"
+	props.UserId, props.DisplayName, props.AccountAge, props.MembershipType, props.FollowUserId, props.LocaleId = userId, name, 100, rbx.Enum.MembershipType.None, 0, "en-us"
 	m.nilable = { Character = true, Team = true }
 	local who = { inst = p, server = self, gone = false, kicked = nil }
 	props.Kick = function(_, msg)
@@ -789,6 +840,8 @@ function Server:join(userId)
 	props.GetJoinData = function() return {} end
 	props.IsFriendsWith = function() return false end
 	for _, c in { "PlayerGui", "Backpack", "PlayerScripts" } do setParent(newInstance(self, c), p) end
+	props.GetNetworkPing = function() return 0.05 end
+	props.DistanceFromCharacter = function(_, point) local c = props.Character return if c and c.PrimaryPart then (c.PrimaryPart.Position - point).Magnitude else 0 end
 	table.insert(self.players, p)
 	self.world:note(self, "player joins")
 	setParent(p, self.service("Players"))
@@ -801,6 +854,12 @@ function Server:join(userId)
 		META[char].props.PrimaryPart = root
 		setParent(hum, char) setParent(root, char) setParent(char, self.service("Workspace"))
 		props.Character = char
+		local pack = p:FindFirstChild("Backpack")
+		for _, tool in if pack then self.service("StarterPack"):GetChildren() else {} do
+			local copy = tool:Clone()
+			setParent(copy, pack)
+			self:runScripts(copy)
+		end
 		fire(p, "CharacterAdded", char)
 	end)
 	return who
@@ -831,6 +890,23 @@ function Server:shutdown(everyone)
 	self.world:run(30, function() return left <= 0 end)
 	self.world:note(self, "server is gone")
 	self.alive = false
+end
+
+function Server:listens(remote)
+	local m = META[remote]
+	return m.props.OnServerInvoke ~= nil or (m.signals.OnServerEvent ~= nil and #m.signals.OnServerEvent.list > 0)
+end
+
+-- What a client's FireServer or InvokeServer does. Functions do not survive the trip.
+function Server:fromClient(remote, who, ...)
+	local a = table.pack(...)
+	for i = 1, a.n do if type(a[i]) == "function" then a[i] = nil end end
+	if META[remote].class == "RemoteFunction" then
+		local fn = META[remote].props.OnServerInvoke
+		if fn then self:spawn(function() fn(who.inst, table.unpack(a, 1, a.n)) end) end
+	else
+		fire(remote, "OnServerEvent", who.inst, table.unpack(a, 1, a.n))
+	end
 end
 
 -- Run test code inside a server and give back what it returns.

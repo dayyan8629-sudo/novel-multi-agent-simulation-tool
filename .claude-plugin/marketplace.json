@@ -1,6 +1,6 @@
 {
   "name": "ripple-market",
-  "description": "Ripple and Save Forge plugins for Claude Code",
+  "description": "Ripple, Save Forge and Cheat Forge plugins for Claude Code",
   "owner": {
     "name": "Ripple"
   },
@@ -14,6 +14,11 @@
       "name": "save-forge",
       "source": "./plugins/save-forge",
       "description": "Finds out how a Roblox game loses player data, by running its real save script against crashes, teleports, outages and old saves."
+    },
+    {
+      "name": "cheat-forge",
+      "source": "./plugins/cheat-forge",
+      "description": "Plays a cheater against your own Roblox game, offline: fires every remote at your real server scripts and shows what a cheater would get."
     }
   ]
 }
