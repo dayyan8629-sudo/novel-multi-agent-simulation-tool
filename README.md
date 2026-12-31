@@ -13,12 +13,6 @@ It also holds **[Save Forge](plugins/save-forge)**, which finds out how a Roblox
 claude plugin install save-forge@ripple-market
 ```
 
-And **[Cheat Forge](plugins/cheat-forge)**, which plays a cheater against your own Roblox game, offline, and shows what they would get:
-
-```
-claude plugin install cheat-forge@ripple-market
-```
-
 For Ripple, open a project and say "set up ripple". Needs Node 18 or newer. How it works, safety and limits: [plugins/ripple/README.md](plugins/ripple/README.md).
 
 ## Where the idea came from
@@ -36,4 +30,4 @@ The same problem came up in all four: a result the user relied on changed, and n
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE). You may use, change and share this for free for noncommercial purposes. You may not sell it or use it commercially. Save Forge and Cheat Forge have an [additional permission](plugins/save-forge/ADDITIONAL-PERMISSION.md): you may use them on games that earn money.
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, change and share this for free for noncommercial purposes. You may not sell it or use it commercially. Save Forge has an [additional permission](plugins/save-forge/ADDITIONAL-PERMISSION.md): you may use it on games that earn money.

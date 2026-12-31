@@ -1,9 +1,0 @@
-{
-  "name": "cheat-forge",
-  "version": "0.1.0",
-  "license": "PolyForm-Noncommercial-1.0.0",
-  "description": "Plays a cheater against your own Roblox game, offline: fires every remote at your real server scripts and shows what a cheater would get.",
-  "author": {
-    "name": "Cheat Forge"
-  }
-}
