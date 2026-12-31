@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Frog Hop</title>
+<style>body{margin:0;background:#123;display:flex;justify-content:center}canvas{background:#0b2b3a}</style></head><body>
+<canvas id="c" width="400" height="600"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let frog,pads,score,best=0,over,keys={};
+function reset(){frog={x:200,y:500,vx:0,vy:-11,r:15};pads=[];score=0;over=false;
+ for(let i=0;i<8;i++)pads.push({x:i?Math.random()*320:160,y:560-i*80,w:80});}
+onkeydown=e=>{keys[e.key]=1;if(over&&e.key==' ')reset()};onkeyup=e=>keys[e.key]=0;
+c.ontouchstart=e=>{if(over)reset();const r=c.getBoundingClientRect();keys[e.touches[0].clientX-r.left<200?'ArrowLeft':'ArrowRight']=1};c.ontouchend=()=>{keys.ArrowLeft=keys.ArrowRight=0};
+function update(){if(over)return;
+ frog.vx=(keys.ArrowRight?5:0)-(keys.ArrowLeft?5:0);
+ frog.x+=frog.vx;frog.vy+=0.35;frog.y+=frog.vy;
+ if(frog.x<0)frog.x=400;if(frog.x>400)frog.x=0;
+ for(const p of pads)if(frog.vy>0&&frog.x>p.x&&frog.x<p.x+p.w&&frog.y+15>p.y&&frog.y+15<p.y+14)frog.vy=-11;
+ if(frog.y<250){const d=250-frog.y;frog.y=250;score+=d;for(const p of pads){p.y+=d;if(p.y>600){p.y-=640;p.x=Math.random()*320}}}
+ if(frog.y>640){over=true;best=Math.max(best,score)}}
+function draw(){x.clearRect(0,0,400,600);x.fillStyle='#3a5';for(const p of pads)x.fillRect(p.x,p.y,p.w,12);
+ x.fillStyle='#7e4';x.beginPath();x.arc(frog.x,frog.y,15,0,7);x.fill();x.fillStyle='#fff';x.font='20px sans-serif';
+ x.fillText('Score '+Math.floor(score/10),10,25);if(over){x.fillText('Game over - press SPACE',90,300)}}
+function loop(){update();draw();requestAnimationFrame(loop)}reset();loop();
+</script></body></html>

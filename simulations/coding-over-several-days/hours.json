@@ -1,0 +1,27 @@
+{
+ "entries": [
+  {
+   "client": "acme",
+   "minutes": 50,
+   "note": "kickoff call",
+   "date": "2026-11-03"
+  },
+  {
+   "client": "acme",
+   "minutes": 20,
+   "note": "login fix",
+   "date": "2026-11-04"
+  },
+  {
+   "client": "bolt",
+   "minutes": 61,
+   "note": "logo design",
+   "date": "2026-12-01"
+  }
+ ],
+ "rate": 80,
+ "rates": {
+  "bolt": 95.0
+ },
+ "last_invoice": 6
+}

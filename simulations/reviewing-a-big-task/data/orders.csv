@@ -1,0 +1,9 @@
+date,customer,item,qty,price
+2026-01-03,ACME,bolt,100,0.35
+2026-01-04,ACME,nut,10,0.15
+2026-01-09,Globex,panel,12,49.99
+2026-01-11,Initech,stapler,1,18.50
+2026-01-12,Initech,paper,,4.20
+2026-01-20,Umbrella,filter,10,7.77
+2026-01-22,Umbrella,filter,-2,7.77
+2026-02-02,ACME,bolt,40,0.35

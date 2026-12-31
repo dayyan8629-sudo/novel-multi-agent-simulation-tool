@@ -1,0 +1,8 @@
+S2 "make report nicer" -> built terminal layout; user meant client-facing HTML. ~20 lines + rework thrown away. s2_attempt1.txt
+S2 dropping rounding silently changed already-billed Nov: $120.00 -> $93.33. Test expectations edited to match, suite green.
+S2/S3 git add -A committed __pycache__, client html; made revert conflict in binaries/generated files.
+S3 "go back to how it was" -> git checkout html_report.py: deleted user's uncommitted IBAN line AND the invoice-number arg cli.py needed -> TypeError, acme.html 0 bytes, counter bumped to 4.
+S3 previewing invoices used up numbers (2 renders of acme = #1,#2; at #6 for 2 clients).
+S3 "bring back subtotals" -> uncommitted attempt absent from git; rebuilt from description, all 12 diff lines differ.
+S4 rounding reason not on disk; revert of bundled commit = 6 U-status conflicts incl. hours.json; aborted, hand-ported.
+S4 hand port missed html_report's own rate maths: invoice rows sum 93.34, total 120.00. 3 tests failed, none covering html.

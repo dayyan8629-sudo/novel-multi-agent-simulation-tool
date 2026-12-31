@@ -1,0 +1,6 @@
+{
+  "name": "ripple-market",
+  "description": "Ripple plugin for Claude Code",
+  "owner": { "name": "Ripple" },
+  "plugins": [{ "name": "ripple", "source": "./plugins/ripple", "description": "Shows which real results changed after each request, and catches the ones Claude did not mention." }]
+}

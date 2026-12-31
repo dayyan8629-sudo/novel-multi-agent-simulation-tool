@@ -1,0 +1,248 @@
+order,date,customer,item,qty,unit price,notes
+1000,28/04/2026,Farmers Mkt,Ethiopia 12 oz,4,$19,
+1001,6/20/26,maple street cafe,Decaf 12oz,4,11.90,comp
+1002,2026-04-15,Dockside Diner,Ethiopia 12oz,5,$13.3,
+1003,01/05/2026,Online,decaf,4,17.00,
+1004,22/01/2026,online,House 12oz,4,$16,pd cash
+1005,2026-02-17,maple street cafe,House Blend 12oz,5,11.2,pd cash
+1006,6/1/26,Maple St Cafe,house blend 12 oz,4,11.2,pd cash
+1007,2026-06-09,online,House Blend 12oz,3,$16,
+1008,15/01/2026,Dockside Diner,Decaf 12oz,6,11.90,
+1009,2026-06-13,market,House Blend 12oz,2,16.00,
+1010,2026-02-13,maple street cafe,House Blend,-1,43.4,
+1011,13/03/2026,maple street cafe,House 12oz,2,$11.2,comp
+1012,2026-04-05,Farmers Mkt,House 5 lb,5,$62,
+1013,08/05/2026,Dockside Diner,decaf,6,$11.9,
+1014,2026-05-03,maple street cafe,HOUSE BLEND 12OZ ,1,11.2,
+1015,27/04/2026,Farmers Mkt,House Blend 5lb,3,62.00,
+1016,2026-04-18,maple street cafe,Ethiopia 12oz,3,$13.3,
+1017,4/15/26,Maple St Cafe,House Blend 12oz,2,11.20,
+1018,2026-02-15,Dockside Diner,House Blend,5,43.4,
+1019,2026-01-01,maple street cafe,Ethiopia 12oz,4,13.3,
+1020,18/04/2026,Maple St Cafe,HOUSE BLEND 12OZ ,6,11.2,
+1021,2026-04-26,Farmers Mkt,House Blend 12oz,5,16,comp
+1022,1/3/26,maple street cafe,HOUSE BLEND 12OZ ,3,11.2,
+1023,27/04/2026,Maple St Cafe,Ethiopia 12 oz,3,$13.3,
+1024,2026-04-25,Farmers Mkt,Ethiopia 12oz,3,$19,comp
+1025,2026-02-25,Farmers Mkt,House Blend,4,62.00,
+1026,2026-02-07,Online,House Blend 12oz,2,16,refund?
+1027,1/9/26,maple street cafe,decaf,4,$11.9,refund?
+1206,6/23/26,The Reading Room,House 12oz,1,11.20,
+1028,2026-05-16,Farmers Mkt,Ethiopia 12oz,3,19,refund?
+1029,09/06/2026,online,Ethiopa 12oz,6,,
+1030,2026-01-25,The Reading Room,House Blend,2,$43.4,comp
+1031,2026-06-21,maple street cafe,Decaf 12oz,6,11.9,pd cash
+1032,4/18/26,Dockside Diner,Decaf 12oz,2,11.90,
+1033,6/8/26,market,House Blend 12oz,2,16.00,
+1034,5/19/26,Online,Ethiopia 12 oz,4,$19,refund?
+1035,1/7/26,market,House Blend 12oz,1,16,
+1036,5/3/26,Online,house blend 12 oz,5,16,pd cash
+1037,1/14/26,Dockside Diner,decaf,5,$11.9,
+1038,23/05/2026,The Reading Room,house blend 12 oz,4,11.20,comp
+1039,27/05/2026,online,House Blend 5lb,3,62.00,comp
+1040,09/05/2026,The Reading Room,Ethiopia 12oz,4,$13.3,comp
+1041,2026-01-17,maple street cafe,House 5 lb,4,$43.4,
+1042,4/9/26,Farmers Mkt,House Blend 12oz,2,16,
+1043,20/04/2026,online,house blend 12 oz,-2,$16,
+1044,22/01/2026,Online,House Blend 12oz,2,16,pd cash
+1045,20/05/2026,The Reading Room,HOUSE BLEND 12OZ ,6,$11.2,pd cash
+1046,20/05/2026,The Reading Room,house blend 12 oz,6,11.20,
+1047,21/06/2026,Dockside Diner,Decaf 12oz,3,$11.9,
+1048,2/8/26,maple street cafe,house blend 12 oz,3,11.2,
+1049,2026-04-21,Maple St Cafe,Ethiopa 12oz,1,13.3,
+1050,17/06/2026,Online,Ethiopia 12oz,5,$19,
+1051,2026-05-20,Farmers Mkt,Ethiopia 12oz,2,$19,
+1052,6/4/26,Dockside Diner,Ethiopa 12oz,6,$13.3,
+1053,12/05/2026,Online,HOUSE BLEND 12OZ ,1,$16,
+1054,2026-06-12,The Reading Room,House Blend 12oz,5,$11.2,pd cash
+1055,28/06/2026,market,House 5 lb,5,62.00,
+1056,2026-01-24,Dockside Diner,decaf,4,11.90,pd cash
+1057,2/13/26,Dockside Diner,House 12oz,-1,$11.2,refund?
+1058,2026-05-02,online,House Blend 12oz,3,16.00,
+1059,16/05/2026,maple street cafe,Ethiopia 12 oz,4,,
+1060,15/03/2026,Maple St Cafe,House 12oz,2,$11.2,
+1061,5/18/26,maple street cafe,Ethiopia 12 oz,6,$13.3,pd cash
+1074,1/26/26,The Reading Room,House 12oz,4,11.2,
+1062,1/13/26,Dockside Diner,House Blend,4,43.4,
+1063,4/16/26,market,House 12oz,5,16,comp
+1064,2026-03-22,online,Decaf 12oz,1,17.00,
+1065,6/13/26,Online,House Blend 12oz,6,16.00,pd cash
+1066,2026-02-14,online,Decaf 12oz,2,17.00,pd cash
+1183,2026-04-27,online,decaf,5,,
+1067,2/20/26,Maple St Cafe,decaf,5,$11.9,comp
+1068,2/4/26,Dockside Diner,HOUSE BLEND 12OZ ,6,11.2,
+1069,17/06/2026,Dockside Diner,decaf,3,11.9,pd cash
+1070,20/05/2026,online,House Blend 5lb,3,62.00,refund?
+1071,25/03/2026,The Reading Room,House Blend 12oz,-5,11.20,
+1072,2026-03-09,Maple St Cafe,house blend 12 oz,1,$11.2,comp
+1073,2/21/26,Farmers Mkt,House Blend 5lb,4,62,pd cash
+1074,1/26/26,The Reading Room,House 12oz,4,11.2,
+1075,27/06/2026,Online,House 5 lb,3,$62,comp
+1076,2026-01-15,maple street cafe,House Blend,5,43.40,
+1077,2026-03-27,maple street cafe,decaf,3,11.90,
+1078,2026-06-25,online,Ethiopia 12oz,2,19.00,
+1079,15/06/2026,online,Ethiopia 12oz,4,19,
+1080,2026-06-17,Online,house blend 12 oz,3,16,refund?
+1081,12/05/2026,Dockside Diner,decaf,5,$11.9,pd cash
+1082,1/8/26,Dockside Diner,Ethiopa 12oz,5,13.30,
+1083,2026-05-18,maple street cafe,House Blend 12oz,3,$11.2,
+1084,21/06/2026,market,HOUSE BLEND 12OZ ,2,16.00,
+1085,2026-03-11,Online,Decaf 12oz,6,17.00,refund?
+1086,5/2/26,Online,House Blend 12oz,1,16,comp
+1087,3/23/26,maple street cafe,HOUSE BLEND 12OZ ,4,$11.2,refund?
+1088,2/11/26,market,House Blend 12oz,5,$16,
+1089,6/5/26,Dockside Diner,Decaf 12oz,1,,
+1090,2026-01-07,The Reading Room,house blend 12 oz,5,11.2,
+1091,09/02/2026,online,House 12oz,6,16.00,
+1092,2026-04-11,maple street cafe,Ethiopa 12oz,4,$13.3,comp
+1093,2026-05-25,Maple St Cafe,HOUSE BLEND 12OZ ,6,11.2,pd cash
+1094,2026-02-23,Dockside Diner,house blend 12 oz,4,$11.2,refund?
+1095,20/06/2026,Maple St Cafe,house blend 12 oz,2,$11.2,pd cash
+1096,03/02/2026,maple street cafe,House 12oz,4,11.20,
+1097,2026-02-14,maple street cafe,HOUSE BLEND 12OZ ,4,,
+1098,3/11/26,maple street cafe,House 12oz,5,11.20,
+1099,6/5/26,market,House Blend 12oz,6,$16,pd cash
+1100,23/04/2026,The Reading Room,Decaf 12oz,3,$11.9,comp
+1101,2/10/26,online,Ethiopia 12oz,3,$19,
+1102,6/4/26,online,HOUSE BLEND 12OZ ,5,16,
+1103,05/01/2026,Dockside Diner,Ethiopia 12oz,6,$13.3,pd cash
+1104,2026-04-19,maple street cafe,Decaf 12oz,2,$11.9,
+1105,17/04/2026,The Reading Room,House Blend 12oz,2,11.2,refund?
+1106,20/04/2026,The Reading Room,decaf,6,11.9,
+1107,15/06/2026,market,house blend 12 oz,2,16,
+1108,10/05/2026,Online,Ethiopia 12 oz,5,19.00,refund?
+1109,27/06/2026,Maple St Cafe,House 5 lb,6,$43.4,comp
+1110,4/23/26,maple street cafe,house blend 12 oz,3,$11.2,
+1111,5/18/26,maple street cafe,Ethiopa 12oz,5,13.30,comp
+1112,04/02/2026,Maple St Cafe,House 5 lb,3,$43.4,pd cash
+1113,2026-02-06,maple street cafe,Ethiopia 12 oz,4,13.30,pd cash
+1114,2026-06-13,Maple St Cafe,Ethiopa 12oz,2,$13.3,
+1115,2026-05-13,Dockside Diner,House Blend 12oz,3,11.2,refund?
+1116,2026-06-26,Farmers Mkt,HOUSE BLEND 12OZ ,5,16,pd cash
+1117,3/16/26,Farmers Mkt,House Blend,6,$62,
+1118,2026-05-17,Maple St Cafe,HOUSE BLEND 12OZ ,3,11.20,comp
+1119,2026-03-25,maple street cafe,decaf,2,$11.9,
+1120,4/23/26,The Reading Room,House 12oz,5,$11.2,pd cash
+1121,14/05/2026,Dockside Diner,Ethiopia 12oz,2,13.30,
+1122,5/26/26,Farmers Mkt,house blend 12 oz,-1,16,
+1123,4/15/26,market,Decaf 12oz,2,$17,
+1124,2026-03-10,Dockside Diner,house blend 12 oz,4,11.20,
+1125,16/03/2026,The Reading Room,House 12oz,5,$11.2,refund?
+1126,09/03/2026,Dockside Diner,House Blend 5lb,3,43.4,
+1127,2026-03-04,The Reading Room,decaf,3,11.90,
+1128,2026-06-17,The Reading Room,House Blend,3,43.4,
+1129,2026-04-03,maple street cafe,Ethiopia 12 oz,5,,
+1130,2026-04-26,Dockside Diner,Ethiopia 12oz,3,13.3,
+1131,2/2/26,market,Ethiopia 12 oz,1,$19,
+1132,3/22/26,Maple St Cafe,Ethiopia 12 oz,5,13.30,refund?
+1133,06/05/2026,Dockside Diner,Ethiopa 12oz,1,13.30,pd cash
+1134,26/06/2026,online,decaf,4,17.00,
+1135,2/20/26,Maple St Cafe,House Blend,5,$43.4,
+1136,5/16/26,Farmers Mkt,Decaf 12oz,6,$17,comp
+1137,2026-06-18,The Reading Room,Ethiopa 12oz,5,13.3,pd cash
+1138,5/24/26,online,Ethiopa 12oz,5,19.00,
+1139,2/16/26,Farmers Mkt,Ethiopia 12 oz,1,19,
+1140,16/02/2026,Dockside Diner,Decaf 12oz,2,11.90,
+1141,4/17/26,market,house blend 12 oz,5,$16,
+1142,3/4/26,The Reading Room,Ethiopa 12oz,4,$13.3,comp
+1143,2/2/26,Maple St Cafe,house blend 12 oz,6,11.20,
+1144,2026-04-27,market,house blend 12 oz,1,$16,
+1145,2/13/26,Farmers Mkt,HOUSE BLEND 12OZ ,3,16.00,
+1146,5/13/26,Maple St Cafe,house blend 12 oz,6,11.2,refund?
+1147,2026-03-17,The Reading Room,House 12oz,3,$11.2,
+1148,2/24/26,maple street cafe,House 5 lb,1,43.4,
+1149,3/25/26,Maple St Cafe,House Blend 5lb,3,43.4,comp
+1150,5/5/26,online,House 12oz,4,16.00,
+1151,6/15/26,Dockside Diner,Ethiopa 12oz,2,13.3,comp
+1152,08/03/2026,Online,HOUSE BLEND 12OZ ,3,$16,comp
+1153,26/01/2026,online,decaf,6,$17,refund?
+1154,1/25/26,The Reading Room,House 5 lb,6,43.4,
+1083,2026-05-18,maple street cafe,House Blend 12oz,3,$11.2,
+1155,13/04/2026,online,House Blend 5lb,4,$62,
+1156,2026-02-12,The Reading Room,Ethiopa 12oz,5,13.3,comp
+1157,2026-03-23,online,House Blend 5lb,6,$62,
+1158,02/03/2026,online,House Blend 12oz,4,16,
+1159,2026-03-12,online,Ethiopa 12oz,6,19,
+1160,2026-05-23,maple street cafe,House Blend 5lb,6,43.4,
+1161,1/27/26,Farmers Mkt,Ethiopia 12 oz,4,,
+1162,16/03/2026,Maple St Cafe,house blend 12 oz,2,$11.2,
+1163,2026-05-01,market,House Blend 5lb,1,62.00,comp
+1164,5/27/26,Online,Ethiopia 12 oz,3,$19,
+1165,2026-06-13,The Reading Room,Ethiopia 12 oz,2,13.30,
+1166,14/03/2026,Farmers Mkt,house blend 12 oz,2,16,
+1167,1/27/26,online,house blend 12 oz,1,16.00,comp
+1168,4/28/26,Online,Ethiopia 12 oz,3,19.00,refund?
+1169,3/12/26,Online,Decaf 12oz,2,$17,comp
+1170,2026-04-21,online,Decaf 12oz,2,17.00,refund?
+1171,01/02/2026,Dockside Diner,Ethiopa 12oz,3,13.3,
+1172,2026-06-05,maple street cafe,House Blend 12oz,1,11.20,
+1173,3/1/26,Farmers Mkt,House Blend,2,62,
+1174,13/02/2026,market,decaf,2,17.00,pd cash
+1175,2/15/26,maple street cafe,House 12oz,5,11.2,
+1176,3/19/26,online,Ethiopia 12oz,6,$19,
+1177,2026-05-09,Dockside Diner,Ethiopia 12oz,1,13.3,
+1178,3/16/26,The Reading Room,HOUSE BLEND 12OZ ,4,,comp
+1179,2026-01-07,online,Ethiopa 12oz,3,$19,comp
+1180,02/06/2026,Maple St Cafe,House Blend 12oz,2,$11.2,pd cash
+1181,2026-05-10,Farmers Mkt,House 12oz,-1,16,pd cash
+1182,2/26/26,Farmers Mkt,House Blend 5lb,4,62.00,
+1183,2026-04-27,online,decaf,5,,
+1184,12/06/2026,online,Ethiopia 12oz,3,19,refund?
+1201,2026-01-09,Online,House Blend 5lb,3,,refund?
+1185,20/03/2026,Online,House 12oz,2,$16,refund?
+1186,2/6/26,Dockside Diner,HOUSE BLEND 12OZ ,-2,11.2,comp
+1187,2026-01-13,The Reading Room,House 12oz,1,11.20,
+1188,2026-04-08,Dockside Diner,Ethiopa 12oz,3,13.3,comp
+1189,2026-01-05,market,decaf,6,17.00,pd cash
+1190,21/06/2026,maple street cafe,HOUSE BLEND 12OZ ,1,11.2,
+1191,2026-04-17,Maple St Cafe,House Blend 12oz,5,11.2,comp
+1192,1/11/26,Farmers Mkt,HOUSE BLEND 12OZ ,3,16,comp
+1193,2026-04-02,Dockside Diner,House Blend 5lb,4,43.40,pd cash
+1194,2026-01-26,online,House 12oz,3,$16,comp
+1195,2026-03-15,Maple St Cafe,House Blend 12oz,4,11.20,comp
+1196,4/26/26,The Reading Room,Decaf 12oz,1,11.90,pd cash
+1197,2026-02-26,maple street cafe,House Blend 12oz,3,$11.2,
+1198,2026-02-20,Farmers Mkt,House 12oz,4,16.00,refund?
+1199,2026-02-18,market,Ethiopia 12 oz,4,19.00,
+1200,2026-06-20,The Reading Room,house blend 12 oz,2,11.20,
+1201,2026-01-09,Online,House Blend 5lb,3,,refund?
+1202,2026-06-12,market,House Blend,2,62,
+1203,3/15/26,maple street cafe,House Blend 12oz,1,11.2,
+1204,28/01/2026,maple street cafe,House Blend,6,43.4,
+1205,5/8/26,maple street cafe,Ethiopa 12oz,3,13.30,
+1206,6/23/26,The Reading Room,House 12oz,1,11.20,
+1207,09/04/2026,maple street cafe,House 12oz,5,$11.2,
+1208,01/03/2026,Online,Decaf 12oz,1,17,
+1209,2026-05-11,Maple St Cafe,Ethiopia 12oz,2,13.3,refund?
+1210,5/23/26,Maple St Cafe,house blend 12 oz,1,11.20,
+1027,1/9/26,maple street cafe,decaf,4,$11.9,refund?
+1211,27/03/2026,market,House 12oz,1,$16,refund?
+1212,6/16/26,maple street cafe,Decaf 12oz,4,11.9,
+1213,3/14/26,maple street cafe,Ethiopia 12 oz,1,13.30,
+1214,2/22/26,online,HOUSE BLEND 12OZ ,3,$16,
+1215,2026-02-19,maple street cafe,Ethiopia 12 oz,4,$13.3,
+1216,19/02/2026,market,Ethiopa 12oz,5,19.00,pd cash
+1217,08/01/2026,maple street cafe,House Blend 12oz,6,$11.2,
+1093,2026-05-25,Maple St Cafe,HOUSE BLEND 12OZ ,6,11.2,pd cash
+1218,1/16/26,Maple St Cafe,House Blend 12oz,4,$11.2,refund?
+1219,11/04/2026,The Reading Room,House Blend 5lb,6,43.40,
+1220,6/10/26,online,HOUSE BLEND 12OZ ,2,16,
+1221,04/04/2026,Maple St Cafe,house blend 12 oz,2,11.2,refund?
+1222,1/23/26,Online,HOUSE BLEND 12OZ ,3,16.00,refund?
+1223,12/01/2026,maple street cafe,House 12oz,1,$11.2,pd cash
+1224,2026-03-07,Maple St Cafe,Ethiopa 12oz,3,13.30,
+1225,07/01/2026,online,House Blend 12oz,4,16,
+1226,4/8/26,Online,House Blend,1,$62,
+1227,2026-01-25,market,Ethiopia 12oz,5,19,comp
+1228,6/25/26,Maple St Cafe,House Blend 12oz,6,11.20,
+1229,1/15/26,Dockside Diner,Ethiopia 12 oz,4,$13.3,refund?
+1230,27/01/2026,Online,House 12oz,6,16.00,refund?
+1231,6/18/26,The Reading Room,House Blend 12oz,1,$11.2,
+1232,2026-03-16,market,HOUSE BLEND 12OZ ,4,16,comp
+1233,4/4/26,Dockside Diner,Ethiopia 12 oz,5,13.3,
+1234,19/04/2026,market,Decaf 12oz,4,17,
+1235,13/06/2026,Farmers Mkt,House Blend 12oz,2,16.00,
+1236,26/01/2026,market,Decaf 12oz,2,17.00,
+1237,2026-05-15,maple street cafe,house blend 12 oz,2,$11.2,
+1238,6/12/26,Farmers Mkt,Ethiopia 12oz,3,19,
+1239,2026-02-07,Online,House 5 lb,1,62.00,refund?

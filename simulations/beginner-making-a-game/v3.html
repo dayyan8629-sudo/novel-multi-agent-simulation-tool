@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Frog Hop</title>
+<style>body{margin:0;background:#123;display:flex;justify-content:center;touch-action:none}canvas{background:#0b2b3a;max-width:100%}</style></head><body>
+<canvas id="c" width="400" height="600"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let frog,pads,score,best=0,over,cam,holding=false,power=0;
+function addPad(){const l=pads[pads.length-1];const w=50+Math.random()*50;pads.push({x:l.x+l.w+60+Math.random()*120,y:450,w})}
+function reset(){frog={x:80,y:435,vx:0,vy:0,on:true};pads=[{x:30,y:450,w:100}];for(let i=0;i<6;i++)addPad();score=0;over=false;cam=0;power=0;holding=false}
+function press(){if(over){reset();return}if(frog.on){holding=true;power=0}}
+function release(){if(!holding)return;holding=false;frog.on=false;frog.vx=2+power*5;frog.vy=-6-power*5}
+onpointerdown=press;onpointerup=release;onkeydown=e=>{if(e.key==' '&&!e.repeat)press()};onkeyup=e=>{if(e.key==' ')release()};
+function update(){if(over)return;
+ if(holding)power=Math.min(1,power+0.02);
+ if(!frog.on){frog.vy+=0.35;frog.x+=frog.vx;frog.y+=frog.vy;
+  if(frog.vy>0)for(const p of pads)if(frog.x>p.x&&frog.x<p.x+p.w&&frog.y>=435&&frog.y<455){frog.y=435;frog.on=true;frog.vx=frog.vy=0;if(!p.hit&&p!==pads[0]){p.hit=true;score++}}
+  if(frog.y>620){over=true;best=Math.max(best,score)}}
+ cam+=(frog.x-100-cam)*0.1;
+ while(pads[pads.length-1].x<cam+500)addPad();pads=pads.filter(p=>p.x+p.w>cam-50)}
+function draw(){x.clearRect(0,0,400,600);x.fillStyle='#15506b';x.fillRect(0,460,400,140);x.save();x.translate(-cam,0);
+ x.fillStyle='#3a5';for(const p of pads)x.fillRect(p.x,p.y,p.w,12);
+ x.fillStyle='#7e4';x.beginPath();x.arc(frog.x,frog.y,15,0,7);x.fill();x.restore();
+ if(holding){x.fillStyle='#fc3';x.fillRect(20,570,360*power,12)}
+ x.fillStyle='#fff';x.font='20px sans-serif';x.fillText('Score '+score+'  Best '+best,10,25);if(over)x.fillText('Splash! Tap to retry',110,300)}
+function loop(){update();draw();requestAnimationFrame(loop)}reset();loop();
+</script></body></html>
