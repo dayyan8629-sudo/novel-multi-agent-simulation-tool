@@ -1,0 +1,7 @@
+{
+  "name": "save-forge",
+  "version": "0.1.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "Finds out how a Roblox game loses player data, by running its real save script against crashes, teleports, outages and old saves.",
+  "author": { "name": "Save Forge" }
+}

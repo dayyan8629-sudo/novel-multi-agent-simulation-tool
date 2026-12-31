@@ -1,0 +1,5 @@
+local DM = require(game.ServerStorage:WaitForChild("DataManager"))
+game.Players.PlayerAdded:connect(DM.Load)
+game.Players.PlayerRemoving:connect(DM.Save)
+spawn(function() while wait(120) do for _, p in pairs(game.Players:GetPlayers()) do DM.Save(p) end end end)
+game:BindToClose(function() for _, p in pairs(game.Players:GetPlayers()) do spawn(function() DM.Save(p) end) end wait(8) end)

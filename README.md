@@ -7,7 +7,13 @@ claude plugin marketplace add dayyan8629-sudo/novel-multi-agent-simulation-tool
 claude plugin install ripple@ripple-market
 ```
 
-Then open a project and say "set up ripple". Needs Node 18 or newer. How it works, safety and limits: [plugins/ripple/README.md](plugins/ripple/README.md).
+It also holds **[Save Forge](plugins/save-forge)**, which finds out how a Roblox game loses player data by running its real save script against crashes, teleports, outages and old saves:
+
+```
+claude plugin install save-forge@ripple-market
+```
+
+For Ripple, open a project and say "set up ripple". Needs Node 18 or newer. How it works, safety and limits: [plugins/ripple/README.md](plugins/ripple/README.md).
 
 ## Where the idea came from
 
@@ -24,4 +30,4 @@ The same problem came up in all four: a result the user relied on changed, and n
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE). You may use, change and share this for free for noncommercial purposes. You may not sell it or use it commercially.
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, change and share this for free for noncommercial purposes. You may not sell it or use it commercially. Save Forge has an [additional permission](plugins/save-forge/ADDITIONAL-PERMISSION.md): you may use it on games that earn money.

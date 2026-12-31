@@ -1,6 +1,19 @@
 {
   "name": "ripple-market",
-  "description": "Ripple plugin for Claude Code",
-  "owner": { "name": "Ripple" },
-  "plugins": [{ "name": "ripple", "source": "./plugins/ripple", "description": "Shows which real results changed after each request, and catches the ones Claude did not mention." }]
+  "description": "Ripple and Save Forge plugins for Claude Code",
+  "owner": {
+    "name": "Ripple"
+  },
+  "plugins": [
+    {
+      "name": "ripple",
+      "source": "./plugins/ripple",
+      "description": "Shows which real results changed after each request, and catches the ones Claude did not mention."
+    },
+    {
+      "name": "save-forge",
+      "source": "./plugins/save-forge",
+      "description": "Finds out how a Roblox game loses player data, by running its real save script against crashes, teleports, outages and old saves."
+    }
+  ]
 }
