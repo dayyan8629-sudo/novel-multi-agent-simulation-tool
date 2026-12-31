@@ -1,7 +1,7 @@
 {
   "name": "ripple",
   "version": "0.1.0",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Shows which real results changed after each request, and catches the ones Claude did not mention.",
   "author": { "name": "Ripple" }
 }

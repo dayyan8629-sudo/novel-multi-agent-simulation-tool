@@ -21,3 +21,7 @@ Four agents acted out real work with Claude and logged where it went wrong. Thei
 | [Running a small business](simulations/running-a-small-business) | `friction_log.md` |
 
 The same problem came up in all four: a result the user relied on changed, and nobody noticed.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, change and share this for free for noncommercial purposes. You may not sell it or use it commercially.

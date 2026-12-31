@@ -49,4 +49,8 @@ Ask Claude, or run `node ripple.mjs <command>` from your project:
 - Edits you make yourself while Claude is working count toward that request.
 - Projects over 100 MB or 10,000 files, and commands over 20 seconds, are not checked. Ripple tells you when that happens.
 
-MIT license. Tests: `node --test test/*.test.mjs`
+Tests: `node --test test/*.test.mjs`
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, change and share this for free for noncommercial purposes. You may not sell it or use it commercially.
